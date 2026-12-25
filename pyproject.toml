@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tennis-elo"
+dynamic = ["version"]
+description = "Tennis Elo ratings in Python, worked out from this week's results: men and women, on hard, clay and grass, with a check of how well they forecast."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Tennis Database API" }]
+keywords = ["tennis", "elo", "tennis elo", "elo rating", "atp", "wta", "tennis data", "tennis rankings", "sports analytics", "statistics"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+tennis-elo = "tennis_elo.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://tennisdatabaseapi.com"
+Documentation = "https://tennisdatabaseapi.com/documentation"
+Source = "https://github.com/TennisDatabaseAPI/tennis-elo"
+Issues = "https://github.com/TennisDatabaseAPI/tennis-elo/issues"
+Support = "https://tennisdatabaseapi.com/support"
+
+[tool.hatch.version]
+path = "src/tennis_elo/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tennis_elo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src/tennis_elo"]
