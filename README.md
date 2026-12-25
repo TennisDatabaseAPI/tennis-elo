@@ -7,7 +7,7 @@ The results come from the [Tennis Database API](https://tennisdatabaseapi.com), 
 [Website](https://tennisdatabaseapi.com) · [Documentation](https://tennisdatabaseapi.com/documentation) · [Get a free key](https://tennisdatabaseapi.com/documentation/quick-start) · [Plans](https://tennisdatabaseapi.com/pricing) · [Support](https://tennisdatabaseapi.com/support)
 
 ```bash
-pip install git+https://github.com/TennisDatabaseAPI/tennis-elo
+pip install tennis-elo
 tennis-elo rate --tour women
 ```
 
